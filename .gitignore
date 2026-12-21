@@ -151,6 +151,8 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/
@@ -214,6 +216,15 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Credentials and private keys
+credentials.*
+*_credentials.*
+secrets.*
+*.pem
+*.p12
+*.pfx
+*.key
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
@@ -221,3 +232,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local PCM data and analysis artifacts
+/raw/
+/processed/
+/analysis/
+/pcm_versions/
+/evaluations/
+/checkpoints/
