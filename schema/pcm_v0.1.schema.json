@@ -1,0 +1,1631 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personal Context Map v0.1.0",
+  "description": "Shapes for PCM datasets and separately versioned taxonomy documents. Cross-record checks are specified in the companion specification.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/dataset"
+    },
+    {
+      "$ref": "#/$defs/taxonomyDocument"
+    }
+  ],
+  "$defs": {
+    "contextId": {
+      "type": "string",
+      "pattern": "^CTX-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "observationId": {
+      "type": "string",
+      "pattern": "^OBS-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "relationId": {
+      "type": "string",
+      "pattern": "^REL-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^EVD-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^SRC-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "messageId": {
+      "type": "string",
+      "pattern": "^MSG-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "proposalId": {
+      "type": "string",
+      "pattern": "^PRP-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "revisionId": {
+      "type": "string",
+      "pattern": "^REV-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^RUN-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "categoryId": {
+      "type": "string",
+      "pattern": "^cat\\.[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+    },
+    "recordId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/contextId"
+        },
+        {
+          "$ref": "#/$defs/observationId"
+        }
+      ]
+    },
+    "targetId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/recordId"
+        },
+        {
+          "$ref": "#/$defs/relationId"
+        }
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "disputed",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "recordType": {
+      "type": "string",
+      "enum": [
+        "fact",
+        "trait",
+        "preference",
+        "behavior",
+        "experience",
+        "state",
+        "belief",
+        "goal",
+        "synthesis"
+      ]
+    },
+    "relationType": {
+      "type": "string",
+      "enum": [
+        "related_to",
+        "manifests_as",
+        "supports",
+        "contradicts",
+        "influences",
+        "supersedes"
+      ]
+    },
+    "timePoint": {
+      "description": "Known temporal value at its native precision. Null represents unknown/not applicable; never invent a day or clock time.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "precision": {
+              "const": "year"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^[0-9]{4}$"
+            },
+            "approximate": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "precision",
+            "value",
+            "approximate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "precision": {
+              "const": "month"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            },
+            "approximate": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "precision",
+            "value",
+            "approximate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "precision": {
+              "const": "day"
+            },
+            "value": {
+              "type": "string",
+              "format": "date"
+            },
+            "approximate": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "precision",
+            "value",
+            "approximate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "precision": {
+              "const": "datetime"
+            },
+            "value": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "approximate": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "precision",
+            "value",
+            "approximate"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "temporal": {
+      "type": "object",
+      "properties": {
+        "first_observed_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timePoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_observed_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timePoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timePoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timePoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timePoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temporal_type": {
+          "type": "string",
+          "enum": [
+            "persistent_trait",
+            "persistent_preference",
+            "temporary_state",
+            "single_event",
+            "repeated_behavior",
+            "historical_fact",
+            "ongoing_activity",
+            "unknown"
+          ]
+        },
+        "temporal_status": {
+          "type": "string",
+          "enum": [
+            "current",
+            "historical",
+            "unconfirmed",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "first_observed_at",
+        "last_observed_at",
+        "event_at",
+        "valid_from",
+        "valid_until",
+        "temporal_type",
+        "temporal_status"
+      ],
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "category_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/categoryId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "classification_status": {
+          "type": "string",
+          "enum": [
+            "classified",
+            "partially_classified",
+            "unclassified"
+          ]
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "category_refs",
+        "tags",
+        "classification_status",
+        "taxonomy_version"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "classification_status": {
+                "const": "classified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "category_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classification_status": {
+                "const": "unclassified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "category_refs": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "applicable_contexts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "scope_description": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "applicable_contexts",
+        "exceptions",
+        "scope_description"
+      ],
+      "additionalProperties": false
+    },
+    "relational": {
+      "type": "object",
+      "properties": {
+        "relation_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "relation_refs"
+      ],
+      "additionalProperties": false
+    },
+    "epistemic": {
+      "type": "object",
+      "properties": {
+        "epistemic_type": {
+          "type": "string",
+          "enum": [
+            "direct_statement",
+            "observed_behavior",
+            "inferred",
+            "synthesized"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recordId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "source_checked",
+            "user_confirmed",
+            "user_rejected"
+          ]
+        },
+        "reasoning_summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "epistemic_type",
+        "evidence_refs",
+        "derived_from",
+        "confidence",
+        "verification_status",
+        "reasoning_summary"
+      ],
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/observationId"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "fact",
+            "behavior",
+            "experience",
+            "state"
+          ]
+        },
+        "layer": {
+          "const": "L1"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "relational": {
+          "$ref": "#/$defs/relational"
+        },
+        "epistemic": {
+          "$ref": "#/$defs/epistemic"
+        },
+        "temporal": {
+          "$ref": "#/$defs/temporal"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "content",
+        "record_type",
+        "layer",
+        "status",
+        "classification",
+        "relational",
+        "epistemic",
+        "temporal",
+        "scope",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "epistemic": {
+              "properties": {
+                "epistemic_type": {
+                  "type": "string",
+                  "enum": [
+                    "direct_statement",
+                    "observed_behavior"
+                  ]
+                },
+                "derived_from": {
+                  "maxItems": 0
+                },
+                "evidence_refs": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_type": {
+          "$ref": "#/$defs/recordType"
+        },
+        "layer": {
+          "type": "string",
+          "enum": [
+            "L2",
+            "L3"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "relational": {
+          "$ref": "#/$defs/relational"
+        },
+        "epistemic": {
+          "$ref": "#/$defs/epistemic"
+        },
+        "temporal": {
+          "$ref": "#/$defs/temporal"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "content",
+        "record_type",
+        "layer",
+        "status",
+        "classification",
+        "relational",
+        "epistemic",
+        "temporal",
+        "scope",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "active",
+                  "disputed",
+                  "superseded",
+                  "withdrawn"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "epistemic": {
+                "properties": {
+                  "evidence_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "layer": {
+                "const": "L3"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "record_type": {
+                "const": "synthesis"
+              },
+              "epistemic": {
+                "properties": {
+                  "epistemic_type": {
+                    "const": "synthesized"
+                  },
+                  "derived_from": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "record_type": {
+                "not": {
+                  "const": "synthesis"
+                }
+              },
+              "epistemic": {
+                "properties": {
+                  "epistemic_type": {
+                    "not": {
+                      "const": "synthesized"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "active"
+              },
+              "epistemic": {
+                "properties": {
+                  "epistemic_type": {
+                    "const": "inferred"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "epistemic": {
+                "properties": {
+                  "derived_from": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "active"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "epistemic": {
+                "properties": {
+                  "verification_status": {
+                    "not": {
+                      "const": "user_rejected"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/relationId"
+        },
+        "source_id": {
+          "$ref": "#/$defs/recordId"
+        },
+        "target_id": {
+          "$ref": "#/$defs/recordId"
+        },
+        "relation_type": {
+          "$ref": "#/$defs/relationType"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "required": [
+        "id",
+        "source_id",
+        "target_id",
+        "relation_type",
+        "description",
+        "evidence_refs",
+        "confidence",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "draft"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidenceLink": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/evidenceId"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/targetId"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "message_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/messageId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "direct_statement",
+            "behavior_case",
+            "user_correction",
+            "user_approval",
+            "external_record",
+            "assistant_output"
+          ]
+        },
+        "polarity": {
+          "type": "string",
+          "enum": [
+            "supports",
+            "contradicts",
+            "uncertain"
+          ]
+        },
+        "relevance": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "target_ref",
+        "source_ref",
+        "message_refs",
+        "anchor",
+        "excerpt",
+        "evidence_type",
+        "polarity",
+        "relevance",
+        "explanation"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "message_refs": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "anchor": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/messageId"
+        },
+        "original_message_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "speaker": {
+          "type": "string",
+          "enum": [
+            "user",
+            "assistant",
+            "system",
+            "tool",
+            "other",
+            "unknown"
+          ]
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timePoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inline_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "original_message_id",
+        "speaker",
+        "observed_at"
+      ],
+      "additionalProperties": false
+    },
+    "locator": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "private_file"
+            },
+            "relative_path": {
+              "type": "string",
+              "pattern": "^(?![/\\\\]|[A-Za-z]:|.*(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$)).+"
+            },
+            "original_ref": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "relative_path",
+            "original_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "synthetic_inline"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "external_reference"
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "layer": {
+          "const": "L0"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "conversation",
+            "document",
+            "activity_record",
+            "other"
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timePoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/message"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "layer",
+        "source_type",
+        "title",
+        "synthetic",
+        "locator",
+        "observed_at",
+        "messages"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "conversation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "messages": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "synthetic": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "locator": {
+                "properties": {
+                  "kind": {
+                    "not": {
+                      "const": "synthetic_inline"
+                    }
+                  }
+                }
+              },
+              "messages": {
+                "items": {
+                  "not": {
+                    "required": [
+                      "inline_text"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "locator": {
+                "properties": {
+                  "kind": {
+                    "const": "synthetic_inline"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "synthetic": {
+                "const": true
+              },
+              "messages": {
+                "items": {
+                  "required": [
+                    "inline_text"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "analysisRun": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/runId"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "started_at",
+        "source_refs",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "proposal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/proposalId"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "new_record",
+            "subcategory",
+            "relation_type",
+            "top_level_category",
+            "common_dimension"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "affected_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recordId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "candidate_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "problem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposed_change": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decision_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "level",
+        "status",
+        "affected_refs",
+        "candidate_label",
+        "problem",
+        "proposed_change",
+        "rationale",
+        "created_at",
+        "decision_reason"
+      ],
+      "additionalProperties": false
+    },
+    "revision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/revisionId"
+        },
+        "object_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_type": {
+          "type": "string",
+          "enum": [
+            "context",
+            "observation",
+            "relation",
+            "evidence",
+            "source",
+            "taxonomy",
+            "schema",
+            "proposal",
+            "dataset"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "create",
+            "update",
+            "merge",
+            "split",
+            "supersede",
+            "withdraw",
+            "approve",
+            "reject",
+            "defer"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "run_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/runId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "object_ref",
+        "object_type",
+        "action",
+        "summary",
+        "changed_at",
+        "run_ref"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "analysis_runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/analysisRun"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "dataset_id",
+        "schema_version",
+        "taxonomy_version",
+        "synthetic",
+        "description",
+        "created_at",
+        "updated_at",
+        "analysis_runs"
+      ],
+      "additionalProperties": false
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "document_type": {
+          "const": "pcm_dataset"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/context"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceLink"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "source_index": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "schema_proposals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/proposal"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "revision_history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/revision"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "document_type",
+        "metadata",
+        "contexts",
+        "observations",
+        "relations",
+        "evidence_links",
+        "source_index",
+        "schema_proposals",
+        "revision_history"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "metadata": {
+                "properties": {
+                  "synthetic": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_index": {
+                "items": {
+                  "properties": {
+                    "synthetic": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "taxonomyNode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/categoryId"
+        },
+        "label_ko": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/categoryId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "deprecated"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "replaced_by": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/categoryId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "label_ko",
+        "label_en",
+        "description",
+        "parent_refs",
+        "status",
+        "aliases",
+        "replaced_by"
+      ],
+      "additionalProperties": false
+    },
+    "taxonomyDocument": {
+      "type": "object",
+      "properties": {
+        "document_type": {
+          "const": "pcm_taxonomy"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/taxonomyNode"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "document_type",
+        "schema_version",
+        "taxonomy_version",
+        "description",
+        "nodes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

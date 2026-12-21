@@ -1,0 +1,448 @@
+{
+  "document_type": "pcm_taxonomy",
+  "schema_version": "0.1.0",
+  "taxonomy_version": "0.1.0",
+  "description": "8 confirmed roots and provisional initial subcategories; not a complete model of a person. Expand only through review.",
+  "nodes": [
+    {
+      "id": "cat.identity",
+      "label_ko": "정체성 및 배경",
+      "label_en": "Identity & Background",
+      "description": "개인의 기본 정보, 이력 및 경험의 배경.",
+      "parent_refs": [],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.identity.demographics",
+      "label_ko": "인적 배경",
+      "label_en": "Demographics",
+      "description": "정체성 및 배경 영역 내 인적 배경에 관한 정보.",
+      "parent_refs": [
+        "cat.identity"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.identity.education_history",
+      "label_ko": "교육 및 이력",
+      "label_en": "Education and life history",
+      "description": "정체성 및 배경 영역 내 교육 및 이력에 관한 정보.",
+      "parent_refs": [
+        "cat.identity"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.identity.life_events",
+      "label_ko": "주요 생애 경험",
+      "label_en": "Life events",
+      "description": "정체성 및 배경 영역 내 주요 생애 경험에 관한 정보.",
+      "parent_refs": [
+        "cat.identity"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.cognition",
+      "label_ko": "인지 및 사고",
+      "label_en": "Cognition & Reasoning",
+      "description": "사고, 판단, 학습 및 문제 해결 방식.",
+      "parent_refs": [],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.cognition.learning",
+      "label_ko": "학습 방식",
+      "label_en": "Learning",
+      "description": "인지 및 사고 영역 내 학습 방식에 관한 정보.",
+      "parent_refs": [
+        "cat.cognition"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.cognition.reasoning",
+      "label_ko": "추론 및 사고",
+      "label_en": "Reasoning",
+      "description": "인지 및 사고 영역 내 추론 및 사고에 관한 정보.",
+      "parent_refs": [
+        "cat.cognition"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.cognition.decision_making",
+      "label_ko": "판단 및 의사결정",
+      "label_en": "Decision-making",
+      "description": "인지 및 사고 영역 내 판단 및 의사결정에 관한 정보.",
+      "parent_refs": [
+        "cat.cognition"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.cognition.problem_solving",
+      "label_ko": "문제 해결",
+      "label_en": "Problem solving",
+      "description": "인지 및 사고 영역 내 문제 해결에 관한 정보.",
+      "parent_refs": [
+        "cat.cognition"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.values",
+      "label_ko": "가치관 및 동기",
+      "label_en": "Values & Motivation",
+      "description": "신념, 원칙, 동기 및 개인적 목표의 근원.",
+      "parent_refs": [],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.values.beliefs",
+      "label_ko": "신념",
+      "label_en": "Beliefs",
+      "description": "가치관 및 동기 영역 내 신념에 관한 정보.",
+      "parent_refs": [
+        "cat.values"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.values.principles",
+      "label_ko": "가치 및 원칙",
+      "label_en": "Principles",
+      "description": "가치관 및 동기 영역 내 가치 및 원칙에 관한 정보.",
+      "parent_refs": [
+        "cat.values"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.values.motivation",
+      "label_ko": "동기",
+      "label_en": "Motivation",
+      "description": "가치관 및 동기 영역 내 동기에 관한 정보.",
+      "parent_refs": [
+        "cat.values"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.values.goals",
+      "label_ko": "목표",
+      "label_en": "Goals",
+      "description": "가치관 및 동기 영역 내 목표에 관한 정보.",
+      "parent_refs": [
+        "cat.values"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.affect",
+      "label_ko": "감정 및 선호",
+      "label_en": "Affect & Preferences",
+      "description": "감정적 반응, 취향, 호불호 등의 정보.",
+      "parent_refs": [],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.affect.emotional_response",
+      "label_ko": "감정적 반응",
+      "label_en": "Emotional response",
+      "description": "감정 및 선호 영역 내 감정적 반응에 관한 정보.",
+      "parent_refs": [
+        "cat.affect"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.affect.aesthetics",
+      "label_ko": "미적 선호",
+      "label_en": "Aesthetic preferences",
+      "description": "감정 및 선호 영역 내 미적 선호에 관한 정보.",
+      "parent_refs": [
+        "cat.affect"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.affect.interests",
+      "label_ko": "관심 및 취향",
+      "label_en": "Interests and tastes",
+      "description": "감정 및 선호 영역 내 관심 및 취향에 관한 정보.",
+      "parent_refs": [
+        "cat.affect"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.knowledge",
+      "label_ko": "지식 및 역량",
+      "label_en": "Knowledge & Competence",
+      "description": "지식, 숙련도, 기술 및 학습 현황.",
+      "parent_refs": [],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.knowledge.domain_knowledge",
+      "label_ko": "분야별 지식",
+      "label_en": "Domain knowledge",
+      "description": "지식 및 역량 영역 내 분야별 지식에 관한 정보.",
+      "parent_refs": [
+        "cat.knowledge"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.knowledge.skills",
+      "label_ko": "기술 및 숙련",
+      "label_en": "Skills",
+      "description": "지식 및 역량 영역 내 기술 및 숙련에 관한 정보.",
+      "parent_refs": [
+        "cat.knowledge"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.knowledge.learning_progress",
+      "label_ko": "학습 현황",
+      "label_en": "Learning progress",
+      "description": "지식 및 역량 영역 내 학습 현황에 관한 정보.",
+      "parent_refs": [
+        "cat.knowledge"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.behavior",
+      "label_ko": "행동 및 습관",
+      "label_en": "Behavior & Habits",
+      "description": "반복적 행동, 작업 방식, 습관과 일상.",
+      "parent_refs": [],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.behavior.work_habits",
+      "label_ko": "작업 습관",
+      "label_en": "Work habits",
+      "description": "행동 및 습관 영역 내 작업 습관에 관한 정보.",
+      "parent_refs": [
+        "cat.behavior"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.behavior.routines",
+      "label_ko": "생활 패턴",
+      "label_en": "Routines",
+      "description": "행동 및 습관 영역 내 생활 패턴에 관한 정보.",
+      "parent_refs": [
+        "cat.behavior"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.behavior.leisure",
+      "label_ko": "여가 활동",
+      "label_en": "Leisure",
+      "description": "행동 및 습관 영역 내 여가 활동에 관한 정보.",
+      "parent_refs": [
+        "cat.behavior"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.behavior.decision_behavior",
+      "label_ko": "선택 및 행동 패턴",
+      "label_en": "Decision behavior",
+      "description": "행동 및 습관 영역 내 선택 및 행동 패턴에 관한 정보.",
+      "parent_refs": [
+        "cat.behavior"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.interaction",
+      "label_ko": "언어 및 상호작용",
+      "label_en": "Language & Interaction",
+      "description": "말투, 표현, 의사소통 및 AI 협업.",
+      "parent_refs": [],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.interaction.language_style",
+      "label_ko": "언어 및 표현",
+      "label_en": "Language style",
+      "description": "언어 및 상호작용 영역 내 언어 및 표현에 관한 정보.",
+      "parent_refs": [
+        "cat.interaction"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.interaction.explanation",
+      "label_ko": "설명 및 응답 선호",
+      "label_en": "Explanation preferences",
+      "description": "언어 및 상호작용 영역 내 설명 및 응답 선호에 관한 정보.",
+      "parent_refs": [
+        "cat.interaction"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.interaction.collaboration",
+      "label_ko": "협업 방식",
+      "label_en": "Collaboration",
+      "description": "언어 및 상호작용 영역 내 협업 방식에 관한 정보.",
+      "parent_refs": [
+        "cat.interaction"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.interaction.feedback",
+      "label_ko": "피드백 방식",
+      "label_en": "Feedback",
+      "description": "언어 및 상호작용 영역 내 피드백 방식에 관한 정보.",
+      "parent_refs": [
+        "cat.interaction"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.environment",
+      "label_ko": "환경 및 활동",
+      "label_en": "Environment & Activities",
+      "description": "프로젝트, 관계, 활동 환경 및 접근 가능한 자원.",
+      "parent_refs": [],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.environment.projects",
+      "label_ko": "프로젝트 및 과업",
+      "label_en": "Projects",
+      "description": "환경 및 활동 영역 내 프로젝트 및 과업에 관한 정보.",
+      "parent_refs": [
+        "cat.environment"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.environment.social_context",
+      "label_ko": "사회적 환경",
+      "label_en": "Social context",
+      "description": "환경 및 활동 영역 내 사회적 환경에 관한 정보.",
+      "parent_refs": [
+        "cat.environment"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.environment.situational_context",
+      "label_ko": "상황 및 환경",
+      "label_en": "Situational context",
+      "description": "환경 및 활동 영역 내 상황 및 환경에 관한 정보.",
+      "parent_refs": [
+        "cat.environment"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.environment.resources",
+      "label_ko": "도구 및 자원",
+      "label_en": "Resources",
+      "description": "환경 및 활동 영역 내 도구 및 자원에 관한 정보.",
+      "parent_refs": [
+        "cat.environment"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    },
+    {
+      "id": "cat.environment.activities",
+      "label_ko": "활동 및 사건",
+      "label_en": "Activities and events",
+      "description": "환경 및 활동 영역 내 활동 및 사건에 관한 정보.",
+      "parent_refs": [
+        "cat.environment"
+      ],
+      "status": "active",
+      "aliases": [],
+      "replaced_by": []
+    }
+  ]
+}

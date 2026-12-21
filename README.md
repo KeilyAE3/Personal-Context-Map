@@ -1,38 +1,33 @@
 # Personal Context Map (PCM)
 
-Personal Context Map is an exploratory project investigating structured, evolving, and transferable representations of personal context for LLM personalization. The project is currently in the design stage.
+Personal Context Map (PCM) is an exploratory project about structuring long-term personal context so it can be inspected, selectively shared, and evaluated across language models. The project is in an early design and schema-validation stage, not a production system or a completed research study.
 
-## Purpose and scope
+## Current version
 
-PCM explores how information such as preferences, goals, and constraints might be represented in a form that a person can inspect and that different language models can use. The initial direction is a model-neutral JSON representation, not a particular application or automated profiling system.
+Schema v0.1.0 is an initial, revisable format proposal. It is not a finalized ontology or a claim that personal analysis is reliable. The specification is the source of truth for field meaning and cross-record rules:
 
-This is a personal exploratory project, not a production system or a formal academic research project. The analysis pipeline is not implemented. Initial work is limited to clarifying concepts, sketching a schema, and planning evaluations. Examples must be synthetic; do not add real personal data, conversation logs, credentials, or personal analysis results.
+- [Specification](schema/pcm_v0.1_specification.md): design decisions, field semantics, and validation rules
+- [JSON Schema](schema/pcm_v0.1.schema.json): Draft 2020-12 structural constraints for datasets and taxonomy documents
+- [Taxonomy](schema/pcm_v0.1.taxonomy.json): eight initial top-level categories with provisional subcategories
+- [Synthetic example](examples/pcm_v0.1_example.json): fabricated dataset for schema and logic checks
 
-## Conceptual architecture
+The model separates four dimensions: Classification, Relational, Epistemic, and Temporal. Records are organized by abstraction layer: L0 source index, L1 observations, L2 structured context, and L3 synthesis. Information type is independent of classification; evidence links and relation records are separate, traceable objects. `scope` carries situational qualifiers without defining a fifth dimension.
 
-The initial representation is intended to combine:
+Passing JSON Schema validation does not establish referential integrity, factual accuracy, or personalization quality. Cross-record rules in the specification require separate logical checks. Taxonomy subcategories, concrete enums, temporal handling, and other v0.1 choices remain subject to review in synthetic experiments.
 
-- **Hierarchical classifications** to group context, such as `learning.preferences`.
-- **Entries** that express a piece of context, with references to its supporting evidence.
-- **Graph-like relationships** between entries, such as one preference supporting another.
-- **Evidence provenance** describing where an entry came from, without requiring raw conversation logs.
-- **Temporal attributes** to distinguish when something was observed from when it is considered applicable.
+## Data and privacy boundary
 
-`schema/pcm.schema.json` is an initial, deliberately small schema sketch, and `examples/` contains fabricated data to illustrate it. Neither is a finalized specification.
+Examples in the public repository must remain synthetic. Do not commit raw conversations, excerpts from real conversations, real PCM records, detailed evaluations, credentials, or other personal data. Local private material belongs outside this repository in the sibling `../PCM-Private/` directory, organized by the project owner. The public repository contains no analysis pipeline, automated extraction, or search system.
 
-## Evolving schema
-
-The schema is expected to change as concepts are tested. Proposed changes and design trade-offs can be recorded in `decisions/`; schema versions and migration needs should be considered before representations are treated as stable. Compatibility, uncertainty, and user control are open design questions.
-
-## Planned cross-model evaluation
-
-Future experiments may compare how different models use the same synthetic context map on representative personalization tasks. The evaluation should consider usefulness and consistency across models, as well as whether context remains interpretable and portable. No evaluation has been conducted yet, and no real personal data is needed for the planned exploratory work.
+The `synthetic` field is a data declaration, not proof that content is synthetic; review examples before publishing them.
 
 ## Repository layout
 
-- `docs/` — project notes and conceptual documentation
-- `schema/` — draft JSON schema
-- `decisions/` — design decisions and open questions
-- `experiments/` — plans for exploratory evaluation
-- `examples/` — synthetic JSON examples only
-- `src/` — reserved for future implementation; no analysis pipeline yet
+- `schema/` - versioned specification, JSON Schema, and taxonomy
+- `examples/` - synthetic fixtures only
+- `docs/` - supporting concepts and project documentation
+- `decisions/` - design decisions and unresolved questions
+- `experiments/` - exploratory evaluation plans and, later, synthetic results
+- `src/` - reserved for possible future implementation
+
+No real personal-data analysis or cross-model evaluation has been conducted. Any future experiment should define its protocol, evaluation criteria, and privacy handling before processing personal data.

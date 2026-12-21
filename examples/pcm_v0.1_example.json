@@ -1,0 +1,749 @@
+{
+  "document_type": "pcm_dataset",
+  "metadata": {
+    "dataset_id": "PCM-SYNTHETIC-001",
+    "schema_version": "0.1.0",
+    "taxonomy_version": "0.1.0",
+    "synthetic": true,
+    "description": "Fictional user and synthetic conversations; not derived from a real person.",
+    "created_at": "2026-12-22T00:00:00+09:00",
+    "updated_at": "2026-12-22T00:00:00+09:00",
+    "analysis_runs": [
+      {
+        "id": "RUN-001",
+        "model": "synthetic example (hand-authored)",
+        "started_at": "2026-12-22T00:00:00+09:00",
+        "source_refs": [
+          "SRC-001",
+          "SRC-002",
+          "SRC-003"
+        ],
+        "notes": "Demonstrates evidence links, time precision, scope and layered records."
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "CTX-001",
+      "content": "Prefers explanations that show reasoning when learning unfamiliar concepts.",
+      "record_type": "preference",
+      "layer": "L2",
+      "status": "active",
+      "classification": {
+        "category_refs": [
+          "cat.cognition.learning",
+          "cat.interaction.explanation"
+        ],
+        "tags": [],
+        "classification_status": "classified",
+        "taxonomy_version": "0.1.0"
+      },
+      "relational": {
+        "relation_refs": [
+          "REL-001"
+        ]
+      },
+      "epistemic": {
+        "epistemic_type": "inferred",
+        "evidence_refs": [
+          "EVD-005",
+          "EVD-006"
+        ],
+        "derived_from": [
+          "OBS-001",
+          "OBS-002"
+        ],
+        "confidence": "high",
+        "verification_status": "source_checked",
+        "reasoning_summary": "Two distinct study requests support this scoped preference."
+      },
+      "temporal": {
+        "first_observed_at": {
+          "precision": "day",
+          "value": "2026-11-03",
+          "approximate": false
+        },
+        "last_observed_at": {
+          "precision": "day",
+          "value": "2026-11-28",
+          "approximate": false
+        },
+        "event_at": null,
+        "valid_from": null,
+        "valid_until": null,
+        "temporal_type": "persistent_preference",
+        "temporal_status": "unconfirmed"
+      },
+      "scope": {
+        "applicable_contexts": [
+          "learning unfamiliar concepts"
+        ],
+        "exceptions": [],
+        "scope_description": "Only unfamiliar concepts, as observed."
+      },
+      "created_at": "2026-12-22T00:00:00+09:00",
+      "updated_at": "2026-12-22T00:00:00+09:00"
+    },
+    {
+      "id": "CTX-002",
+      "content": "Prefers short responses for familiar routine factual questions.",
+      "record_type": "preference",
+      "layer": "L2",
+      "status": "active",
+      "classification": {
+        "category_refs": [
+          "cat.interaction.explanation"
+        ],
+        "tags": [],
+        "classification_status": "classified",
+        "taxonomy_version": "0.1.0"
+      },
+      "relational": {
+        "relation_refs": [
+          "REL-001"
+        ]
+      },
+      "epistemic": {
+        "epistemic_type": "direct_statement",
+        "evidence_refs": [
+          "EVD-007"
+        ],
+        "derived_from": [
+          "OBS-003"
+        ],
+        "confidence": "high",
+        "verification_status": "source_checked",
+        "reasoning_summary": "The preference was expressed by the synthetic user."
+      },
+      "temporal": {
+        "first_observed_at": {
+          "precision": "day",
+          "value": "2026-12-09",
+          "approximate": false
+        },
+        "last_observed_at": {
+          "precision": "day",
+          "value": "2026-12-09",
+          "approximate": false
+        },
+        "event_at": null,
+        "valid_from": null,
+        "valid_until": null,
+        "temporal_type": "persistent_preference",
+        "temporal_status": "unconfirmed"
+      },
+      "scope": {
+        "applicable_contexts": [
+          "routine factual queries"
+        ],
+        "exceptions": [],
+        "scope_description": "Routine factual questions."
+      },
+      "created_at": "2026-12-22T00:00:00+09:00",
+      "updated_at": "2026-12-22T00:00:00+09:00"
+    },
+    {
+      "id": "CTX-003",
+      "content": "Adjusts explanation-depth preference by whether the subject is unfamiliar or routine.",
+      "record_type": "synthesis",
+      "layer": "L3",
+      "status": "active",
+      "classification": {
+        "category_refs": [
+          "cat.interaction.explanation",
+          "cat.cognition.learning"
+        ],
+        "tags": [],
+        "classification_status": "classified",
+        "taxonomy_version": "0.1.0"
+      },
+      "relational": {
+        "relation_refs": []
+      },
+      "epistemic": {
+        "epistemic_type": "synthesized",
+        "evidence_refs": [
+          "EVD-008",
+          "EVD-009",
+          "EVD-010"
+        ],
+        "derived_from": [
+          "CTX-001",
+          "CTX-002"
+        ],
+        "confidence": "medium",
+        "verification_status": "source_checked",
+        "reasoning_summary": "Combines two scoped preferences; does not assert a global preference."
+      },
+      "temporal": {
+        "first_observed_at": {
+          "precision": "day",
+          "value": "2026-11-03",
+          "approximate": false
+        },
+        "last_observed_at": {
+          "precision": "day",
+          "value": "2026-12-09",
+          "approximate": false
+        },
+        "event_at": null,
+        "valid_from": null,
+        "valid_until": null,
+        "temporal_type": "persistent_preference",
+        "temporal_status": "unconfirmed"
+      },
+      "scope": {
+        "applicable_contexts": [],
+        "exceptions": [],
+        "scope_description": null
+      },
+      "created_at": "2026-12-22T00:00:00+09:00",
+      "updated_at": "2026-12-22T00:00:00+09:00"
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-001",
+      "content": "Requested reasoning before an answer for an unfamiliar circuit concept.",
+      "record_type": "behavior",
+      "layer": "L1",
+      "status": "active",
+      "classification": {
+        "category_refs": [
+          "cat.cognition.learning",
+          "cat.interaction.explanation"
+        ],
+        "tags": [],
+        "classification_status": "classified",
+        "taxonomy_version": "0.1.0"
+      },
+      "relational": {
+        "relation_refs": []
+      },
+      "epistemic": {
+        "epistemic_type": "observed_behavior",
+        "evidence_refs": [
+          "EVD-001"
+        ],
+        "derived_from": [],
+        "confidence": "high",
+        "verification_status": "source_checked",
+        "reasoning_summary": "The synthetic user directly requested this explanation."
+      },
+      "temporal": {
+        "first_observed_at": {
+          "precision": "day",
+          "value": "2026-11-03",
+          "approximate": false
+        },
+        "last_observed_at": {
+          "precision": "day",
+          "value": "2026-11-03",
+          "approximate": false
+        },
+        "event_at": {
+          "precision": "day",
+          "value": "2026-11-03",
+          "approximate": false
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "temporal_type": "single_event",
+        "temporal_status": "unconfirmed"
+      },
+      "scope": {
+        "applicable_contexts": [
+          "learning unfamiliar concepts"
+        ],
+        "exceptions": [],
+        "scope_description": "Only unfamiliar concepts, as observed."
+      },
+      "created_at": "2026-12-22T00:00:00+09:00",
+      "updated_at": "2026-12-22T00:00:00+09:00"
+    },
+    {
+      "id": "OBS-002",
+      "content": "Requested a derivation for an unfamiliar economics concept.",
+      "record_type": "behavior",
+      "layer": "L1",
+      "status": "active",
+      "classification": {
+        "category_refs": [
+          "cat.cognition.learning"
+        ],
+        "tags": [],
+        "classification_status": "classified",
+        "taxonomy_version": "0.1.0"
+      },
+      "relational": {
+        "relation_refs": []
+      },
+      "epistemic": {
+        "epistemic_type": "observed_behavior",
+        "evidence_refs": [
+          "EVD-002"
+        ],
+        "derived_from": [],
+        "confidence": "high",
+        "verification_status": "source_checked",
+        "reasoning_summary": "The synthetic user asked for assumptions and conclusion."
+      },
+      "temporal": {
+        "first_observed_at": {
+          "precision": "day",
+          "value": "2026-11-28",
+          "approximate": false
+        },
+        "last_observed_at": {
+          "precision": "day",
+          "value": "2026-11-28",
+          "approximate": false
+        },
+        "event_at": {
+          "precision": "day",
+          "value": "2026-11-28",
+          "approximate": false
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "temporal_type": "single_event",
+        "temporal_status": "unconfirmed"
+      },
+      "scope": {
+        "applicable_contexts": [
+          "learning unfamiliar concepts"
+        ],
+        "exceptions": [],
+        "scope_description": "Only unfamiliar concepts, as observed."
+      },
+      "created_at": "2026-12-22T00:00:00+09:00",
+      "updated_at": "2026-12-22T00:00:00+09:00"
+    },
+    {
+      "id": "OBS-003",
+      "content": "Stated that familiar factual questions should receive one-line answers.",
+      "record_type": "fact",
+      "layer": "L1",
+      "status": "active",
+      "classification": {
+        "category_refs": [
+          "cat.interaction.explanation"
+        ],
+        "tags": [],
+        "classification_status": "classified",
+        "taxonomy_version": "0.1.0"
+      },
+      "relational": {
+        "relation_refs": []
+      },
+      "epistemic": {
+        "epistemic_type": "direct_statement",
+        "evidence_refs": [
+          "EVD-003"
+        ],
+        "derived_from": [],
+        "confidence": "high",
+        "verification_status": "source_checked",
+        "reasoning_summary": "Direct message, limited to the stated situation."
+      },
+      "temporal": {
+        "first_observed_at": {
+          "precision": "day",
+          "value": "2026-12-09",
+          "approximate": false
+        },
+        "last_observed_at": {
+          "precision": "day",
+          "value": "2026-12-09",
+          "approximate": false
+        },
+        "event_at": null,
+        "valid_from": null,
+        "valid_until": null,
+        "temporal_type": "single_event",
+        "temporal_status": "unconfirmed"
+      },
+      "scope": {
+        "applicable_contexts": [
+          "routine factual queries"
+        ],
+        "exceptions": [],
+        "scope_description": "Routine factual questions."
+      },
+      "created_at": "2026-12-22T00:00:00+09:00",
+      "updated_at": "2026-12-22T00:00:00+09:00"
+    },
+    {
+      "id": "OBS-004",
+      "content": "Reported completing a ceramics course in 2024.",
+      "record_type": "experience",
+      "layer": "L1",
+      "status": "active",
+      "classification": {
+        "category_refs": [
+          "cat.identity.life_events"
+        ],
+        "tags": [],
+        "classification_status": "classified",
+        "taxonomy_version": "0.1.0"
+      },
+      "relational": {
+        "relation_refs": []
+      },
+      "epistemic": {
+        "epistemic_type": "direct_statement",
+        "evidence_refs": [
+          "EVD-004"
+        ],
+        "derived_from": [],
+        "confidence": "high",
+        "verification_status": "source_checked",
+        "reasoning_summary": "The report states only the year of the event."
+      },
+      "temporal": {
+        "first_observed_at": {
+          "precision": "day",
+          "value": "2026-12-09",
+          "approximate": false
+        },
+        "last_observed_at": {
+          "precision": "day",
+          "value": "2026-12-09",
+          "approximate": false
+        },
+        "event_at": {
+          "precision": "year",
+          "value": "2024",
+          "approximate": false
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "temporal_type": "single_event",
+        "temporal_status": "historical"
+      },
+      "scope": {
+        "applicable_contexts": [],
+        "exceptions": [],
+        "scope_description": null
+      },
+      "created_at": "2026-12-22T00:00:00+09:00",
+      "updated_at": "2026-12-22T00:00:00+09:00"
+    }
+  ],
+  "relations": [
+    {
+      "id": "REL-001",
+      "source_id": "CTX-001",
+      "target_id": "CTX-002",
+      "relation_type": "related_to",
+      "description": "Both preferences concern response depth in different situations; they are not inherently contradictory.",
+      "evidence_refs": [
+        "EVD-011",
+        "EVD-012"
+      ],
+      "confidence": "high",
+      "status": "active"
+    }
+  ],
+  "evidence_links": [
+    {
+      "id": "EVD-001",
+      "target_ref": "OBS-001",
+      "source_ref": "SRC-001",
+      "message_refs": [
+        "MSG-001-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "behavior_case",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Actual request for reasoning."
+    },
+    {
+      "id": "EVD-002",
+      "target_ref": "OBS-002",
+      "source_ref": "SRC-002",
+      "message_refs": [
+        "MSG-002-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "behavior_case",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Actual request for assumptions and conclusion."
+    },
+    {
+      "id": "EVD-003",
+      "target_ref": "OBS-003",
+      "source_ref": "SRC-003",
+      "message_refs": [
+        "MSG-003-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "direct_statement",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Explicit one-line preference for routine questions."
+    },
+    {
+      "id": "EVD-004",
+      "target_ref": "OBS-004",
+      "source_ref": "SRC-003",
+      "message_refs": [
+        "MSG-003-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "direct_statement",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Explicit 2024 course completion statement."
+    },
+    {
+      "id": "EVD-005",
+      "target_ref": "CTX-001",
+      "source_ref": "SRC-001",
+      "message_refs": [
+        "MSG-001-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "behavior_case",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "First example of reasoning preference."
+    },
+    {
+      "id": "EVD-006",
+      "target_ref": "CTX-001",
+      "source_ref": "SRC-002",
+      "message_refs": [
+        "MSG-002-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "behavior_case",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Second independent conversation example."
+    },
+    {
+      "id": "EVD-007",
+      "target_ref": "CTX-002",
+      "source_ref": "SRC-003",
+      "message_refs": [
+        "MSG-003-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "direct_statement",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Direct preference in a specific context."
+    },
+    {
+      "id": "EVD-008",
+      "target_ref": "CTX-003",
+      "source_ref": "SRC-001",
+      "message_refs": [
+        "MSG-001-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "behavior_case",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Unfamiliar learning case."
+    },
+    {
+      "id": "EVD-009",
+      "target_ref": "CTX-003",
+      "source_ref": "SRC-002",
+      "message_refs": [
+        "MSG-002-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "behavior_case",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Additional unfamiliar learning case."
+    },
+    {
+      "id": "EVD-010",
+      "target_ref": "CTX-003",
+      "source_ref": "SRC-003",
+      "message_refs": [
+        "MSG-003-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "direct_statement",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Contrasting context supports the scoped synthesis."
+    },
+    {
+      "id": "EVD-011",
+      "target_ref": "REL-001",
+      "source_ref": "SRC-001",
+      "message_refs": [
+        "MSG-001-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "behavior_case",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Supports first endpoint in unfamiliar learning."
+    },
+    {
+      "id": "EVD-012",
+      "target_ref": "REL-001",
+      "source_ref": "SRC-003",
+      "message_refs": [
+        "MSG-003-1"
+      ],
+      "anchor": null,
+      "excerpt": null,
+      "evidence_type": "direct_statement",
+      "polarity": "supports",
+      "relevance": "high",
+      "explanation": "Supports second endpoint in routine questions."
+    }
+  ],
+  "source_index": [
+    {
+      "id": "SRC-001",
+      "layer": "L0",
+      "source_type": "conversation",
+      "title": "Synthetic conversation 001",
+      "synthetic": true,
+      "locator": {
+        "kind": "synthetic_inline"
+      },
+      "observed_at": {
+        "precision": "day",
+        "value": "2026-11-03",
+        "approximate": false
+      },
+      "messages": [
+        {
+          "id": "MSG-001-1",
+          "original_message_id": null,
+          "speaker": "user",
+          "observed_at": {
+            "precision": "day",
+            "value": "2026-11-03",
+            "approximate": false
+          },
+          "inline_text": "Please explain the reasoning before giving me the answer; I am learning an unfamiliar circuit concept."
+        },
+        {
+          "id": "MSG-001-2",
+          "original_message_id": null,
+          "speaker": "assistant",
+          "observed_at": {
+            "precision": "day",
+            "value": "2026-11-03",
+            "approximate": false
+          },
+          "inline_text": "I can walk through the assumptions and reasoning first."
+        }
+      ]
+    },
+    {
+      "id": "SRC-002",
+      "layer": "L0",
+      "source_type": "conversation",
+      "title": "Synthetic conversation 002",
+      "synthetic": true,
+      "locator": {
+        "kind": "synthetic_inline"
+      },
+      "observed_at": {
+        "precision": "day",
+        "value": "2026-11-28",
+        "approximate": false
+      },
+      "messages": [
+        {
+          "id": "MSG-002-1",
+          "original_message_id": null,
+          "speaker": "user",
+          "observed_at": {
+            "precision": "day",
+            "value": "2026-11-28",
+            "approximate": false
+          },
+          "inline_text": "For this unfamiliar economics concept, show me how the assumptions lead to the conclusion."
+        },
+        {
+          "id": "MSG-002-2",
+          "original_message_id": null,
+          "speaker": "assistant",
+          "observed_at": {
+            "precision": "day",
+            "value": "2026-11-28",
+            "approximate": false
+          },
+          "inline_text": "Here is a step-by-step explanation based on the assumptions."
+        }
+      ]
+    },
+    {
+      "id": "SRC-003",
+      "layer": "L0",
+      "source_type": "conversation",
+      "title": "Synthetic conversation 003",
+      "synthetic": true,
+      "locator": {
+        "kind": "synthetic_inline"
+      },
+      "observed_at": {
+        "precision": "day",
+        "value": "2026-12-09",
+        "approximate": false
+      },
+      "messages": [
+        {
+          "id": "MSG-003-1",
+          "original_message_id": null,
+          "speaker": "user",
+          "observed_at": {
+            "precision": "day",
+            "value": "2026-12-09",
+            "approximate": false
+          },
+          "inline_text": "For a familiar quick factual question, just give the one-line answer. I completed a ceramics course in 2024."
+        },
+        {
+          "id": "MSG-003-2",
+          "original_message_id": null,
+          "speaker": "assistant",
+          "observed_at": {
+            "precision": "day",
+            "value": "2026-12-09",
+            "approximate": false
+          },
+          "inline_text": "Understood. I will keep routine answers concise."
+        }
+      ]
+    }
+  ],
+  "schema_proposals": [],
+  "revision_history": [
+    {
+      "id": "REV-001",
+      "object_ref": "PCM-SYNTHETIC-001",
+      "object_type": "dataset",
+      "action": "create",
+      "summary": "Created fictitious demonstrative dataset.",
+      "changed_at": "2026-12-22T00:00:00+09:00",
+      "run_ref": "RUN-001"
+    }
+  ]
+}
